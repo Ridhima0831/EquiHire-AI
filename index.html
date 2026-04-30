@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EquiHire AI | Smart Bias Detection</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #6366f1;
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 { text-align: center; color: var(--primary); margin-bottom: 30px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        h3 { margin-top: 0; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            resize: none;
+        }
+
+        input[type="file"] {
+            margin-bottom: 15px;
+            display: block;
+            color: #94a3b8;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        button:hover { opacity: 0.9; }
+
+        .hidden { display: none; }
+
+        #results-content {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #334155;
+        }
+
+        .badge {
+            display: inline-block;
+            margin: 2px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>EquiHire AI - Dataset Auditor</h1>
+
+    <div class="grid">
+        <!-- Dataset Upload -->
+        <div class="card">
+            <h3>Dataset Upload</h3>
+            <p style="font-size: 14px; color: #94a3b8;">Upload your hiring data file (.csv)</p>
+            <input type="file" id="file-upload" accept=".csv">
+            <button onclick="handleUpload()">Upload & Audit File</button>
+        </div>
+
+        <!-- Manual Analysis -->
+        <div class="card">
+            <h3>Manual Text Analysis</h3>
+            <textarea id="job-text" placeholder="Type or paste job description text here..."></textarea>
+            <button onclick="analyzeManualText()">Analyze Text</button>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results-content" class="hidden">
+        <h2>Audit Analysis Report</h2>
+        <div id="context-analysis">
+            <!-- Results injected by app.js -->
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
